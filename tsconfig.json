@@ -5,7 +5,7 @@
     "target": "es2023",
     "verbatimModuleSyntax": true,
     "forceConsistentCasingInFileNames": true,
-    // "allowJs": true,
+    "allowJs": true,
     "resolveJsonModule": true,
     "moduleDetection": "force",
 
@@ -16,6 +16,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
+
 
     "lib": ["ES2023"],
   },
