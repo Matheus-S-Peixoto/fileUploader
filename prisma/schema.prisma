@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now()) @map("created_at")
+  files        File[]
+  folders      Folder[]
+
+  @@map("users")
+}
+
+model File {
+  id           String   @id @default(uuid())
+  name         String
+  storageKey   String   @unique @map("storage_key")
+  originalName String   @map("original_name")
+  mimeType     String   @map("mime_type")
+  size         Int
+  uploadedAt   DateTime @default(now()) @map("uploaded_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  parentFolder Folder?  @relation(fields: [folderId], references: [id], onDelete: Cascade)
+  folderId     String?  @map("folder_id")
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId      Int      @map("owner_id")
+
+  @@unique([ownerId, folderId, name])
+  @@map("files")
+}
+
+model Folder {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  parentId  String?  @map("parent_id")
+  parent    Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[] @relation("FolderTree")
+  owner     User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId   Int      @map("owner_id")
+  files     File[]
+
+  @@unique([ownerId, parentId, name])
+  @@map("folders")
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime @map("expires_at")
+
+  @@map("sessions")
+}

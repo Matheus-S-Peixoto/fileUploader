@@ -1,7 +1,7 @@
 import { app } from './app';
 import { env } from './config/env.config';
 
-const PORT = process.env.PORT;
+const PORT = env.PORT;
 
 const server = app.listen(PORT, () => {
   console.log(`Listening on port: ${PORT}`);
