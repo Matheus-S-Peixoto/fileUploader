@@ -1,14 +1,14 @@
-import type { Application } from 'express';
 import express from 'express';
 import { env } from './config/env.config';
 import session, { Store } from 'express-session';
 import passport from 'passport';
+import { configurePassport } from './config/passport.config';
 import { PrismaSessionStore } from '@quixo3/prisma-session-store';
 import { prisma } from './db/prisma';
 import path from 'node:path';
 import routes from './routes/index.router';
 
-const app: Application = express();
+const app = express();
 
 const __dirname: string = import.meta.dirname;
 
@@ -41,6 +41,7 @@ app.use(
 );
 
 //passport configuration
+configurePassport();
 
 passport.initialize();
 passport.use(passport.session());
